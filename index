@@ -1,0 +1,478 @@
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEF777x</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  background:#090909;
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+
+/* PARTICLES */
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#aaa;
+  border-radius:50%;
+  opacity:.35;
+  animation:float linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+  15%{opacity:.4}
+  85%{opacity:.4}
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+/* LOGIN */
+#login{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.loginBox{
+  width:100%;
+  max-width:390px;
+  background:rgba(28,28,28,.94);
+  border:1px solid #444;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 15px 50px #000;
+  text-align:center;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.vip{
+  color:#aaa;
+  font-size:12px;
+  margin-top:6px;
+  letter-spacing:3px;
+}
+
+input{
+  width:100%;
+  margin-top:25px;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #555;
+  background:#111;
+  color:white;
+  outline:none;
+  text-align:center;
+  font-size:16px;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+}
+
+.loginBtn{
+  width:100%;
+  margin-top:14px;
+  padding:14px;
+  border-radius:12px;
+  background:#ddd;
+  color:#111;
+  font-weight:800;
+}
+
+#error{
+  color:#ff6565;
+  font-size:12px;
+  margin-top:10px;
+  display:none;
+}
+
+/* PANEL */
+#panel{
+  display:none;
+  padding:15px;
+  max-width:500px;
+  margin:auto;
+}
+
+.header{
+  background:linear-gradient(135deg,#292929,#151515);
+  border:1px solid #444;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 35px #000;
+}
+
+.title{
+  font-size:24px;
+  font-weight:900;
+}
+
+.subtitle{
+  color:#999;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.active{
+  margin-top:16px;
+  padding:11px;
+  border-radius:11px;
+  background:#111;
+  border:1px solid #3b3b3b;
+  display:flex;
+  justify-content:space-between;
+}
+
+.active span:last-child{
+  color:#ddd;
+  font-weight:800;
+}
+
+.section{
+  margin-top:14px;
+  background:rgba(25,25,25,.95);
+  border:1px solid #383838;
+  border-radius:17px;
+  padding:15px;
+}
+
+.sectionTitle{
+  color:#bbb;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 2px;
+  border-bottom:1px solid #292929;
+}
+
+.row:last-child{
+  border-bottom:0;
+}
+
+.name{
+  font-size:14px;
+  font-weight:600;
+}
+
+/* SWITCH */
+.switch{
+  width:48px;
+  height:27px;
+  background:#333;
+  border-radius:20px;
+  padding:3px;
+  transition:.2s;
+}
+
+.switch i{
+  display:block;
+  width:21px;
+  height:21px;
+  background:#888;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.switch.on{
+  background:#aaa;
+}
+
+.switch.on i{
+  transform:translateX(21px);
+  background:#111;
+}
+
+/* CHOICES */
+.choices{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.choice{
+  padding:10px 4px;
+  text-align:center;
+  background:#161616;
+  border:1px solid #444;
+  border-radius:9px;
+  color:#aaa;
+  font-size:12px;
+}
+
+.choice.selected{
+  background:#aaa;
+  color:#111;
+  font-weight:800;
+}
+
+/* HIT RATE */
+.rate{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+}
+
+.rate button{
+  padding:9px 2px;
+  border-radius:8px;
+  background:#171717;
+  color:#aaa;
+  border:1px solid #3d3d3d;
+}
+
+.rate button.selected{
+  background:#aaa;
+  color:#111;
+  font-weight:bold;
+}
+
+.footer{
+  text-align:center;
+  color:#666;
+  font-size:10px;
+  padding:22px 0 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"><div class="particle" style="left: 96.14157801959618%; animation-duration: 8.75549985384945s; animation-delay: 2.7963667140343498s; width: 2.9050066533363452px; height: 2.9050066533363452px;"></div><div class="particle" style="left: 90.06990088145531%; animation-duration: 8.329179406742288s; animation-delay: 2.5148578789158638s; width: 4.367624317535822px; height: 4.367624317535822px;"></div><div class="particle" style="left: 7.224702072614897%; animation-duration: 10.580170117075575s; animation-delay: 1.7665997916832854s; width: 2.5353549085712492px; height: 2.5353549085712492px;"></div><div class="particle" style="left: 75.55930911182573%; animation-duration: 13.111729654188965s; animation-delay: 0.8915357265337329s; width: 4.99178544781792px; height: 4.99178544781792px;"></div><div class="particle" style="left: 79.65423652959764%; animation-duration: 8.96786771481072s; animation-delay: 6.445843406527058s; width: 3.7720866890199596px; height: 3.7720866890199596px;"></div><div class="particle" style="left: 31.469875526526636%; animation-duration: 6.098054438343568s; animation-delay: 7.586601287597539s; width: 2.024366905764395px; height: 2.024366905764395px;"></div><div class="particle" style="left: 34.75019185136126%; animation-duration: 12.292929921780686s; animation-delay: 6.908629656005184s; width: 3.255178867935343px; height: 3.255178867935343px;"></div><div class="particle" style="left: 80.61463137885094%; animation-duration: 7.890600716698188s; animation-delay: 2.915409702284353s; width: 2.554308791941036px; height: 2.554308791941036px;"></div><div class="particle" style="left: 39.71662105565065%; animation-duration: 12.63494850575837s; animation-delay: 1.3923585603582431s; width: 2.572167939726665px; height: 2.572167939726665px;"></div><div class="particle" style="left: 14.051007326730092%; animation-duration: 8.973310829288666s; animation-delay: 4.173792527353273s; width: 4.841612501999657px; height: 4.841612501999657px;"></div><div class="particle" style="left: 33.62538104328362%; animation-duration: 7.439971142203791s; animation-delay: 4.752985868663636s; width: 2.784280918291791px; height: 2.784280918291791px;"></div><div class="particle" style="left: 75.71725773764946%; animation-duration: 6.2187060693565845s; animation-delay: 7.839663233179412s; width: 2.950572450928465px; height: 2.950572450928465px;"></div><div class="particle" style="left: 3.481201876427853%; animation-duration: 9.828868995177189s; animation-delay: 7.0095251125390154s; width: 4.118075369559481px; height: 4.118075369559481px;"></div><div class="particle" style="left: 12.947336371286845%; animation-duration: 5.65002127339925s; animation-delay: 0.9654573097739743s; width: 2.842322051028666px; height: 2.842322051028666px;"></div><div class="particle" style="left: 29.11849764728187%; animation-duration: 12.34205203178391s; animation-delay: 7.067379840909838s; width: 3.642010345592289px; height: 3.642010345592289px;"></div><div class="particle" style="left: 54.54523934780765%; animation-duration: 13.436326025562192s; animation-delay: 1.5866501626411074s; width: 2.1572231933669577px; height: 2.1572231933669577px;"></div><div class="particle" style="left: 26.996218979005416%; animation-duration: 10.122111982347175s; animation-delay: 1.204409360635367s; width: 2.5072868278097493px; height: 2.5072868278097493px;"></div><div class="particle" style="left: 19.773416926960664%; animation-duration: 6.015355033597928s; animation-delay: 6.6075182475598195s; width: 2.3806317860351376px; height: 2.3806317860351376px;"></div><div class="particle" style="left: 65.74923495948421%; animation-duration: 8.57072027598117s; animation-delay: 1.8055559700170098s; width: 4.182855823712731px; height: 4.182855823712731px;"></div><div class="particle" style="left: 15.60337377967399%; animation-duration: 10.840897254686574s; animation-delay: 6.470218982541053s; width: 4.644576397194793px; height: 4.644576397194793px;"></div><div class="particle" style="left: 67.86313268969573%; animation-duration: 5.367371518369982s; animation-delay: 4.4661247398205886s; width: 2.9323656164060736px; height: 2.9323656164060736px;"></div><div class="particle" style="left: 9.304114810739838%; animation-duration: 12.890625875588043s; animation-delay: 2.012288159071229s; width: 2.545994491349472px; height: 2.545994491349472px;"></div><div class="particle" style="left: 85.75135808128282%; animation-duration: 13.455379674568258s; animation-delay: 6.739490592091406s; width: 3.161617679423706px; height: 3.161617679423706px;"></div><div class="particle" style="left: 34.81572198771586%; animation-duration: 12.701403192648874s; animation-delay: 2.8178183197674533s; width: 4.997992869442791px; height: 4.997992869442791px;"></div><div class="particle" style="left: 74.69441813281058%; animation-duration: 13.156467574645706s; animation-delay: 1.7678550071845285s; width: 4.312778434259059px; height: 4.312778434259059px;"></div><div class="particle" style="left: 48.877997837730106%; animation-duration: 13.342557183918649s; animation-delay: 7.6888144317597105s; width: 2.401071486583696px; height: 2.401071486583696px;"></div><div class="particle" style="left: 45.51740054327822%; animation-duration: 5.8431209681343494s; animation-delay: 5.114883789781143s; width: 4.237486601785613px; height: 4.237486601785613px;"></div><div class="particle" style="left: 40.045129251753586%; animation-duration: 7.391919375682708s; animation-delay: 6.234852499099763s; width: 2.015311404311392px; height: 2.015311404311392px;"></div><div class="particle" style="left: 51.21987764928326%; animation-duration: 7.649453050734602s; animation-delay: 4.620193140948796s; width: 4.962135084970708px; height: 4.962135084970708px;"></div><div class="particle" style="left: 13.984763538487389%; animation-duration: 13.237363713836201s; animation-delay: 6.306019518441852s; width: 2.4050858931333003px; height: 2.4050858931333003px;"></div><div class="particle" style="left: 84.3566424228573%; animation-duration: 10.01855806871323s; animation-delay: 3.5681397095946563s; width: 2.175033869164184px; height: 2.175033869164184px;"></div><div class="particle" style="left: 29.928214500975514%; animation-duration: 13.265566728930889s; animation-delay: 3.8514470083564474s; width: 3.3308833723318094px; height: 3.3308833723318094px;"></div><div class="particle" style="left: 39.822247124748344%; animation-duration: 11.461369651904322s; animation-delay: 4.812250239456605s; width: 4.713080670473152px; height: 4.713080670473152px;"></div><div class="particle" style="left: 85.58509366890867%; animation-duration: 7.639162744294563s; animation-delay: 4.392932679811876s; width: 2.5959296975747748px; height: 2.5959296975747748px;"></div><div class="particle" style="left: 42.07747844576597%; animation-duration: 5.0014409404930085s; animation-delay: 2.409282250081472s; width: 4.289919425834673px; height: 4.289919425834673px;"></div></div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="loginBox">
+    <div class="logo">WELCOME TO N7 PANEL 💀</div>
+    <div class="vip">VIP ACCESS PANEL DEV:chef777x</div>
+
+    <input id="password" type="password" placeholder="" autocomplete="off">
+
+    <button class="loginBtn" onclick="login()">
+      ENTER PANEL
+    </button>
+
+    <div id="Error)">WRONG PASSWORD</div>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+
+  <div class="header">
+    <div class="title">CHEF777x</div>
+    <div class="subtitle">TELEGRAM @N7_CHEATX </div>
+
+    <div class="active">
+      <span>ACTIVE USER</span>
+      <span id="users">1,146</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section">
+    <div class="sectionTitle">PANEL FEATURES</div>
+
+    <div class="row">
+      <div class="name">AIMBOT</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">AIM FOV</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">TELE KILL</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">NO RECOIL</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+  </div>
+
+  <!-- FIRE PRIORITY -->
+  <div class="section">
+    <div class="sectionTitle">FIRE PRIORITY</div>
+
+    <div class="choices">
+      <div class="choice selected" onclick="selectChoice(this)">HEAD</div>
+      <div class="choice" onclick="selectChoice(this)">NECK</div>
+      <div class="choice" onclick="selectChoice(this)">BODY</div>
+    </div>
+  </div>
+
+  <!-- HIT RATE -->
+  <div class="section">
+    <div class="sectionTitle">HIT RATE</div>
+
+    <div class="rate">
+      <button onclick="rate(this)">10</button>
+      <button onclick="rate(this)">20</button>
+      <button onclick="rate(this)">30</button>
+      <button onclick="rate(this)">40</button>
+      <button onclick="rate(this)">50</button>
+      <button onclick="rate(this)">60</button>
+      <button onclick="rate(this)">70</button>
+      <button onclick="rate(this)">80</button>
+      <button onclick="rate(this)">90</button>
+      <button onclick="rate(this)">100</button>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div class="section">
+    <div class="sectionTitle">LOCATION SETTING</div>
+
+    <div class="row">
+      <div class="name">WEAPON HOLOGRAM</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">BODY HOLOGRAM</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+  </div>
+
+  <!-- ADVANCED -->
+  <div class="section">
+    <div class="sectionTitle">ADVANCED SETTING</div>
+
+    <div class="row">
+      <div class="name">ESPORTS MODE</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">BR MODE</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="name">CS MODE</div>
+      <div class="switch" onclick="toggle(this)"><i></i></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    COPYRIGHT DIYZU 2026
+  </div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function login(){
+  const pass = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(pass === "N7 PANEL"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("panel").style.display="block";
+  }else{
+    error.style.display="block";
+    document.getElementById("password").value="";
+  }
+}
+
+/* ENTER KEY */
+document.getElementById("password").addEventListener("keydown",function(e){
+  if(e.key==="Enter") login();
+});
+
+/* SWITCH */
+function toggle(el){
+  el.classList.toggle("on");
+}
+
+/* FIRE PRIORITY */
+function selectChoice(el){
+  el.parentElement
+    .querySelectorAll(".choice")
+    .forEach(x=>x.classList.remove("selected"));
+
+  el.classList.add("selected");
+}
+
+/* HIT RATE */
+function rate(el){
+  el.parentElement
+    .querySelectorAll("button")
+    .forEach(x=>x.classList.remove("selected"));
+
+  el.classList.add("selected");
+}
+
+/* FAKE ACTIVE USER TRAFFIC */
+/* Demo-only random counter between 1 and 2000 */
+function updateUsers(){
+  const value = Math.floor(Math.random()*2000)+1;
+  document.getElementById("users").textContent =
+    value.toLocaleString();
+}
+
+updateUsers();
+setInterval(updateUsers,1000);
+
+/* PARTICLES */
+const particleBox = document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+
+  const p=document.createElement("div");
+  p.className="particle";
+
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(5+Math.random()*9)+"s";
+  p.style.animationDelay=(Math.random()*8)+"s";
+  p.style.width=(2+Math.random()*3)+"px";
+  p.style.height=p.style.width;
+
+  particleBox.appendChild(p);
+}
+
+</script>
+
+
+
+</body></html>
